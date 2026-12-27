@@ -1,7 +1,7 @@
 // Mellow Service Worker: startet sofort aus dem Speicher (auch offline), prüft im Hintergrund auf eine neue Fassung.
 // Wird die Barcode-Bibliothek in lib/ getauscht, unten die Zahl bei CACHE erhöhen.
 // Neue index.html oder adressen.js hochladen genügt: Mellow merkt das selbst und bietet „Neu laden“ an.
-const CACHE = 'mellow-app-3';
+const CACHE = 'mellow-app-4';
 const PAGE = './index.html';
 const CORE = [PAGE, './adressen.js', './manifest.webmanifest', './lib/zxing.min.js', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon-180.png'];
 const WATCH = [PAGE, './adressen.js'];
