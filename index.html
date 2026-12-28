@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta name="mellow-build" content="202612271620">
+<meta name="mellow-build" content="202612272130">
 <script>(function(){try{var d=document.documentElement,mt=navigator.maxTouchPoints||0,coarse=window.matchMedia&&matchMedia('(pointer: coarse)').matches;if(mt>0||coarse)d.classList.add('touch');if((mt>1&&Math.min(screen.width,screen.height)>=700)||/iPad/.test(navigator.userAgent))d.classList.add('tablet');}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,12 +45,12 @@ a{color:inherit}
 .vh-in{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .pts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 @media (prefers-reduced-motion: reduce){.g-slide{transition:none}}
-@media (max-height: 500px){[role=dialog][aria-label='Atemübung'],[role=dialog][aria-label='Barcode scannen']{overflow-y:auto!important;justify-content:flex-start!important;padding-top:calc(16px + env(safe-area-inset-top))!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}}
+@media (max-height: 500px){[role=dialog][aria-label='Atemübung'],[role=dialog][aria-label='Barcode scannen']{overflow-y:auto!important;justify-content:flex-start!important;padding-top:calc(16px + env(safe-area-inset-top))!important;padding-bottom:calc(16px + max(env(safe-area-inset-bottom),var(--sab,0px)))!important}}
 /* iPhone: Statusleiste oben und Home-Balken unten freihalten */
-.app-scroll{padding-top:calc(46px + env(safe-area-inset-top))!important;padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
-nav[aria-label=Hauptnavigation]{bottom:calc(14px + env(safe-area-inset-bottom))!important}
-@media (max-height: 500px){nav[aria-label=Hauptnavigation]{height:56px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border-radius:22px!important}nav[aria-label=Hauptnavigation] span{font-size:11px!important}.app-scroll{padding-top:max(20px,env(safe-area-inset-top))!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}}
-.sheet-in{box-sizing:border-box;padding-bottom:max(28px,calc(18px + env(safe-area-inset-bottom)))!important}
+.app-scroll{padding-top:calc(46px + env(safe-area-inset-top))!important;padding-bottom:calc(100px + max(env(safe-area-inset-bottom),var(--sab,0px)))!important}
+nav[aria-label=Hauptnavigation]{bottom:calc(14px + max(env(safe-area-inset-bottom),var(--sab,0px)))!important}
+@media (max-height: 500px){nav[aria-label=Hauptnavigation]{height:56px!important;bottom:calc(8px + max(env(safe-area-inset-bottom),var(--sab,0px)))!important;border-radius:22px!important}nav[aria-label=Hauptnavigation] span{font-size:11px!important}.app-scroll{padding-top:max(20px,env(safe-area-inset-top))!important;padding-bottom:calc(76px + max(env(safe-area-inset-bottom),var(--sab,0px)))!important}}
+.sheet-in{box-sizing:border-box;padding-bottom:max(28px,calc(18px + max(env(safe-area-inset-bottom),var(--sab,0px))))!important}
 /* Atemübung im Querformat: Kreis kleiner, alles ohne Scrollen sichtbar */
 @media (max-height: 500px){[role=dialog][aria-label='Atemübung']{gap:10px!important;justify-content:center!important}[role=dialog][aria-label='Atemübung'] > div:nth-child(2){width:170px!important;height:170px!important}}
 [role=dialog][aria-label='Atemübung'] [role=status]{text-align:center;max-width:320px}
@@ -268,10 +268,10 @@ button,[role=button],nav{-webkit-user-select:none;user-select:none;-webkit-touch
 /* Statusleiste der installierten App: sanfter Schleier, damit die weiße Uhrzeit auch auf hellen Looks lesbar bleibt */
 #stage::after{content:'';position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top);background:linear-gradient(rgba(30,14,20,.26),rgba(30,14,20,0));pointer-events:none;z-index:60}
 /* iOS-Tastatur: Fenster unten bekommen so viel Platz, wie die Tastatur verdeckt */
-#stage .sheet-in{padding-bottom:max(28px,calc(18px + env(safe-area-inset-bottom)),calc(var(--kb,0px) + 20px))!important}
+#stage .sheet-in{padding-bottom:max(28px,calc(18px + max(env(safe-area-inset-bottom),var(--sab,0px))),calc(var(--kb,0px) + 20px))!important}
 body{margin:0;background:#1e1418;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;transition:background-color .6s}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(60% 50% at 20% 10%,rgba(255,255,255,.10),transparent 70%);pointer-events:none}
-#stage{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden}
+#stage{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;overflow:clip}
 #app,#app>div{width:100%!important;height:100%!important}
 /* Tablet, Laptop, Desktop: die App als schlanke Spalte in voller Höhe, wie eine echte iPhone-App */
 @media (min-width: 501px){#stage{width:430px;height:calc(100dvh - 48px);margin-top:24px;border-radius:38px;box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.06)}}
@@ -280,6 +280,9 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(60% 50
 /* Sehr große Bildschirme: etwas größer darstellen */
 @media (min-width: 1600px) and (min-height: 1250px){#stage{zoom:1.25;height:calc((100dvh - 60px) / 1.25);margin-top:24px}}
 
+.droid nav[aria-label=Hauptnavigation].glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.42)),var(--navbg)!important}
+.droid .th-night nav[aria-label=Hauptnavigation].glass,.droid .th-rasp nav[aria-label=Hauptnavigation].glass{background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)),var(--navbg)!important}
+.droid .sheet-in,.droid .sheet-ghost{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* Android: Glasflächen mit kleinerem Weichzeichner, das spart Rechenzeit beim Scrollen */
 .droid .glass{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
 </style>
@@ -297,7 +300,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(60% 50
 .th-night .farm-bar[data-scrolled="true"]{background:rgba(20,12,16,.6);box-shadow:0 .5px 0 rgba(255,255,255,.1)}
 .farm-bar-title{position:absolute;left:50%;transform:translateX(-50%);bottom:15px;font-size:16px;font-weight:700;opacity:0;transition:opacity .2s ease;pointer-events:none;white-space:nowrap}
 .farm-bar[data-scrolled="true"] .farm-bar-title{opacity:1}
-.farm-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 58px) 16px calc(env(safe-area-inset-bottom) + 28px);box-sizing:border-box}
+.farm-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 58px) 16px calc(max(env(safe-area-inset-bottom),var(--sab,0px)) + 28px);box-sizing:border-box}
 .farm-scroll>*{flex-shrink:0}
 button.farm-deco{pointer-events:auto;cursor:pointer}
 .farm-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px;box-sizing:border-box;border:0;background:none;color:inherit;font:inherit}
@@ -309,7 +312,7 @@ button.farm-row:disabled{cursor:default}
 <style>
 @media (max-width: 389px){[aria-label="Laufendes Training"] button[role=switch]{padding:0 10px!important;font-size:13px!important}[aria-label="Pausenlänge"] button{font-size:13px!important;padding-left:0!important;padding-right:0!important;white-space:nowrap}}
 #stage:has([role=dialog][aria-label="Laufendes Training"]) .toast-pos[style]{top:calc(env(safe-area-inset-top) + 58px)!important;bottom:auto!important}
-#stage:has([role=dialog]) .toast-pos{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + var(--kb,0px) + 22px)!important}
+#stage:has([role=dialog]) .toast-pos{top:auto!important;bottom:calc(max(env(safe-area-inset-bottom),var(--sab,0px)) + var(--kb,0px) + 22px)!important}
 .jr-scroll{display:flex;flex-direction:column;gap:12px}
 /* Schalter: Innenabstand zählt zur Größe, sonst sitzt der Knopf schief */
 .sw-track{box-sizing:border-box!important}
@@ -325,7 +328,7 @@ button.farm-row:disabled{cursor:default}
 .kw-head>span:first-child{text-align:center}
 .kw-val{min-height:44px;border:0;border-radius:12px;font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
 .kw-check{width:44px;height:44px;justify-self:end;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;padding:0;transition:background-color .2s ease}
-.kw-rest{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:6;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px;border-radius:24px;overflow:hidden;box-shadow:0 14px 36px rgba(40,20,25,.3)}
+.kw-rest{position:absolute;left:16px;right:16px;bottom:calc(max(env(safe-area-inset-bottom),var(--sab,0px)) + 14px);z-index:6;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px;border-radius:24px;overflow:hidden;box-shadow:0 14px 36px rgba(40,20,25,.3)}
 .kw-rest-bar{position:absolute;left:0;bottom:0;height:3px;transition:width 1s linear}
 .kw-pulse{animation:kw-pulse 1.4s ease-in-out infinite}
 @keyframes kw-pulse{0%,100%{opacity:1;transform:none}50%{opacity:.45;transform:scale(.8)}}
@@ -338,20 +341,20 @@ button.farm-row:disabled{cursor:default}
 @keyframes tr-push{from{transform:translate3d(100%,0,0)}to{transform:none}}
 @keyframes tr-pop{from{transform:translate3d(-28%,0,0);opacity:.6}to{transform:none;opacity:1}}
 @keyframes tr-close{from{transform:none}to{transform:translate3d(100%,0,0)}}
-.tr-scroll{padding-bottom:calc(env(safe-area-inset-bottom) + 34px)}
+.tr-scroll{padding-bottom:calc(max(env(safe-area-inset-bottom),var(--sab,0px)) + 34px)}
 .tr-hero{margin:calc(-1 * (env(safe-area-inset-top) + 58px)) -16px 0;padding:calc(env(safe-area-inset-top) + 64px) 20px 92px;border-radius:0 0 40px 40px;display:flex;flex-direction:column;gap:6px}
 .tr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:-84px;position:relative}
 .tr-tile{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;min-height:146px;padding:10px 8px 12px;border:0;border-radius:24px;box-shadow:0 12px 26px rgba(30,15,10,.22)}
 .tr-tile img{display:block;width:100%;height:auto}
 .tr-choice{position:relative;display:block;width:100%;border:0;border-radius:32px;overflow:hidden;text-align:left;padding:0;flex-shrink:0}
 .tr-choice-text{position:absolute;left:20px;bottom:18px;right:20px;display:flex;flex-direction:column;gap:2px}
-.tr-dock{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:22px 16px calc(env(safe-area-inset-bottom) + 12px)}
+.tr-dock{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:22px 16px calc(max(env(safe-area-inset-bottom),var(--sab,0px)) + 12px)}
 .tr-dock>*{flex:1}
 .tr-dock>button,.tr-dock sc-if>button{width:100%}
 .tr-fimg{display:block;width:auto;max-width:100%;height:min(180px,22vh)}
 .tr-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tr-clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tr-rest{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);color:#FFF6EC}
+.tr-rest{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(max(env(safe-area-inset-bottom),var(--sab,0px)) + 18px);color:#FFF6EC}
 .tr-breath{transition:transform 4s ease-in-out}
 @media (max-height: 720px){.tr-fimg{height:15vh}.tr-clamp3{-webkit-line-clamp:2}}
 @media (prefers-reduced-motion: reduce){.tr-push,.tr-pop,.tr-close{animation:none}.tr-breath{transition:none}}
@@ -1449,7 +1452,7 @@ button.farm-row:disabled{cursor:default}
   </sc-if>
 
   <sc-if value="{{ fcOn }}" hint-placeholder-val="{{ false }}">
-    <div class="fade-in tint" role="dialog" aria-label="Fokuszeit" style="position: absolute; inset: 0; z-index: 9; overflow-y: auto; background-color: {{ t.tile }}; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: calc(14px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))">
+    <div class="fade-in tint" role="dialog" aria-label="Fokuszeit" style="position: absolute; inset: 0; z-index: 9; overflow-y: auto; background-color: {{ t.tile }}; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: calc(14px + env(safe-area-inset-top)) 22px calc(24px + max(env(safe-area-inset-bottom),var(--sab,0px)))">
       <div style="align-self: stretch; display: flex; justify-content: flex-end"><button onClick="{{ fcClose }}" style="min-height: 44px; padding: 0 4px; border: 0; background: none; color: #FFFFFF; font-size: 16px; font-weight: 700">Schließen</button></div>
       <div class="fc-box" style="flex: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 10px 0">
       <sc-if value="{{ fcIsSet }}" hint-placeholder-val="{{ false }}">
@@ -1492,7 +1495,7 @@ button.farm-row:disabled{cursor:default}
   </sc-if>
 
   <sc-if value="{{ abOn }}" hint-placeholder-val="{{ false }}">
-    <div id="ab-page" class="fade-in tint" role="dialog" aria-label="Abendmoment" style="position: absolute; inset: 0; z-index: 9; overflow-y: auto; background-color: {{ t.tile }}; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: calc(14px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom) + var(--kb, 0px))">
+    <div id="ab-page" class="fade-in tint" role="dialog" aria-label="Abendmoment" style="position: absolute; inset: 0; z-index: 9; overflow-y: auto; background-color: {{ t.tile }}; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; padding: calc(14px + env(safe-area-inset-top)) 22px calc(22px + max(env(safe-area-inset-bottom),var(--sab,0px)) + var(--kb, 0px))">
       <div style="width: 100%; max-width: 480px; flex: 1; display: flex; flex-direction: column; gap: 18px">
       <div style="display: flex; align-items: center; justify-content: space-between"><span role="img" aria-label="{{ abStepAria }}" style="display: flex; gap: 6px"><sc-for list="{{ abDots }}" as="d" hint-placeholder-count="2"><span style="height: 8px; width: {{ d.w }}; border-radius: 99px; background: {{ d.bg }}; transition: width .3s ease"></span></sc-for></span><button onClick="{{ abClose }}" style="min-height: 44px; padding: 0 4px; border: 0; background: none; color: #FFFFFF; font-size: 16px; font-weight: 700">Schließen</button></div>
       <sc-if value="{{ abS0 }}" hint-placeholder-val="{{ true }}">
@@ -1749,7 +1752,7 @@ button.farm-row:disabled{cursor:default}
         </div>
         <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 6px">
           <button onClick="{{ resetSettings }}" style="min-height: 44px; padding: 0 16px; border: 0; background: none; font-size: 14px; font-weight: 600; color: {{ t.dSec }}; text-decoration: underline; text-underline-offset: 3px">{{ resetLabel }}</button>
-          <span style="font-size: 12px; color: {{ t.dSec }}; text-align: center">Mellow · Deine Daten bleiben auf deinen Geräten. Mit Sync nur verschlüsselt.</span>
+          <span style="font-size: 12px; color: {{ t.dSec }}; text-align: center">Mellow · Deine Daten bleiben auf deinen Geräten. Mit Sync nur verschlüsselt.<br>Version für Android, Stand 27.12., 21:30 Uhr</span>
         </div>
       </div>
     </div>
@@ -3400,7 +3403,7 @@ button.farm-row:disabled{cursor:default}
     </div>
   </sc-if>
   <sc-if value="{{ setupOn }}" hint-placeholder-val="{{ false }}">
-    <div class="fade-in" role="dialog" aria-modal="true" aria-label="Mellow einrichten" style="position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; gap: 18px; padding: calc(env(safe-area-inset-top) + 16px) 22px calc(env(safe-area-inset-bottom) + 22px); background: {{ t.sheetSolid }}; color: {{ t.dInk }}">
+    <div class="fade-in" role="dialog" aria-modal="true" aria-label="Mellow einrichten" style="position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; gap: 18px; padding: calc(env(safe-area-inset-top) + 16px) 22px calc(max(env(safe-area-inset-bottom),var(--sab,0px)) + 22px); background: {{ t.sheetSolid }}; color: {{ t.dInk }}">
       <div style="display: flex; align-items: center; justify-content: space-between">
         <span style="display: flex; gap: 6px" aria-hidden="true"><sc-for list="{{ setupDots }}" as="d" hint-placeholder-count="3"><span style="height: 8px; width: {{ d.w }}; border-radius: 99px; background: {{ d.bg }}; transition: width .3s ease"></span></sc-for></span>
         <button onClick="{{ setupSkip }}" style="min-height: 44px; padding: 0 4px; border: 0; background: none; font-size: 15px; font-weight: 600; color: {{ t.dSec }}">Überspringen</button>
@@ -3496,7 +3499,7 @@ button.farm-row:disabled{cursor:default}
     </div>
   </sc-if>
 
-  <nav aria-label="Hauptnavigation" class="glass" style="position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 6; height: 72px; box-sizing: border-box; border-radius: 30px; padding: 6px; display: grid; grid-template-columns: {{ navCols }}; gap: 4px">
+  <nav aria-label="Hauptnavigation" class="glass" style="--navbg: {{ t.bg }}; position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 6; height: 72px; box-sizing: border-box; border-radius: 30px; padding: 6px; display: grid; grid-template-columns: {{ navCols }}; gap: 4px">
     <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
       <sc-if value="{{ n.active }}" hint-placeholder-val="{{ false }}">
         <button class="tint" aria-current="page" onClick="{{ n.go }}" style="border: 0; border-radius: 24px; background-color: {{ t.tile }}; color: {{ t.acc }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700">
@@ -4013,7 +4016,7 @@ class Component extends DCLogic {
     this.logSeen = () => { if (!this.state.sleepSuggest) return; try { const k = 'mellow:seen'; const a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(Date.now()); localStorage.setItem(k, JSON.stringify(a.slice(-300))); } catch (e) {} };
     this.logSeen(); document.addEventListener('visibilitychange', this.logSeen); window.addEventListener('pagehide', this.logSeen);
     this.tickKey = Component.todayIso() + Component.nowHM();
-    this.tick = () => { const k = Component.todayIso() + Component.nowHM(); if (k !== this.tickKey) { this.tickKey = k; this.setState((s) => { const n = Component.dayGap(s.histDay || k.slice(0, 10)); return n ? { clockKey: k, ...Component.rollPatch(s, Math.min(n, 7)) } : { clockKey: k }; }); } };
+    this.tick = () => { const k = Component.todayIso() + Component.nowHM(); if (k !== this.tickKey) { this.tickKey = k; this.setState((s) => { const n = Component.dayGap(s.histDay || k.slice(0, 10)); const cd = Component.clock(); return n ? { clockKey: k, cal: { ...s.cal, sel: Component.todayIso(), y: cd.getFullYear(), m: cd.getMonth() }, ...Component.rollPatch(s, Math.min(n, 7)) } : { clockKey: k }; }); } };
     // nach dem Aufwachen zuerst den Tag prüfen, bevor ein Tippen etwas in den alten Tag einträgt
     window.addEventListener('pageshow', this.tick); window.addEventListener('focus', this.tick); document.addEventListener('pointerdown', this.tick, true);
     this.tickI = setInterval(this.tick, 20000); document.addEventListener('visibilitychange', this.tick);
@@ -4244,7 +4247,7 @@ class Component extends DCLogic {
   shiftMonth(delta) {
     const c = this.state.cal;
     const dt = new Date(c.y, c.m + delta, 1);
-    this.setState({ cal: { ...c, y: dt.getFullYear(), m: dt.getMonth() } }, () => this.icRefresh(false));
+    const td = Component.todayIso(), first = Component.isoOf(dt); this.setState({ cal: { ...c, y: dt.getFullYear(), m: dt.getMonth(), sel: td.slice(0, 7) === first.slice(0, 7) ? td : first } }, () => this.icRefresh(false));
   }
 
   openNew() {
@@ -5430,7 +5433,8 @@ class Component extends DCLogic {
       open: () => this.openEdit(e)
     }));
 
-    const mon = new Date(selDt.getFullYear(), selDt.getMonth(), selDt.getDate() - ((selDt.getDay() + 6) % 7));
+    const todayDt = parse(TODAY), gest = new Date(todayDt.getFullYear(), todayDt.getMonth(), todayDt.getDate() - 1);
+    const blk = Math.floor(Math.round((selDt - gest) / 86400000) / 7), mon = new Date(gest.getFullYear(), gest.getMonth(), gest.getDate() + blk * 7);
     const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
     const week7 = Array.from({ length: 7 }, (_, i) => {
       const dt = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
@@ -5440,21 +5444,19 @@ class Component extends DCLogic {
       const today = k === TODAY;
       const dayName = WD[dt.getDay()] + ', ' + dt.getDate() + '. ' + MONTHS[dt.getMonth()];
       return {
-        wd: WDS[dt.getDay()], n: dt.getDate(), sel, todayOnly: today && !sel, plain: !sel && !today,
+        wd: today ? 'Heute' : WDS[dt.getDay()], n: dt.getDate(), sel, todayOnly: today && !sel, plain: !sel && !today,
         border: i === 0 ? '0' : '1px solid rgba(255, 255, 255, 0.6)',
         label: dayName + ', ' + count(evs.length),
         items: evs.map((e) => ({ ...dot(e.cal, e), title: e.title, time: e.start ? e.start + ' bis ' + e.end : 'ganztägig', open: () => this.openEdit(e) })),
         none: evs.length === 0, addLabel: 'Termin am ' + dayName + ' hinzufügen',
         pick: pickDay(dt),
-        add: () => { this.setState({ cal: { ...this.state.cal, sel: k } }, () => this.openNew()); }
+        add: () => { this.setState({ cal: { ...this.state.cal, sel: k, y: dt.getFullYear(), m: dt.getMonth() } }, () => this.openNew()); }
       };
     });
     const sameMonth = mon.getMonth() === sun.getMonth();
     const weekLabel = sameMonth
       ? mon.getDate() + '. bis ' + sun.getDate() + '. ' + MONTHS[sun.getMonth()]
       : mon.getDate() + '. ' + MONTHS[mon.getMonth()] + ' bis ' + sun.getDate() + '. ' + MONTHS[sun.getMonth()];
-    const todayDt = parse(TODAY);
-    const thisMon = new Date(todayDt.getFullYear(), todayDt.getMonth(), todayDt.getDate() - ((todayDt.getDay() + 6) % 7));
     const shiftWeek = (d) => {
       const n = new Date(selDt.getFullYear(), selDt.getMonth(), selDt.getDate() + d * 7);
       this.setState({ cal: { ...this.state.cal, sel: iso(n), y: n.getFullYear(), m: n.getMonth() } });
@@ -5473,10 +5475,10 @@ class Component extends DCLogic {
 
     return {
       isKalender: this.state.page === 'kalender', calMonth: MONTHS[c.m], calYear: c.y,
-      calPrevLabel: c.view === 'woche' ? 'Vorherige Woche' : 'Vorheriger Monat', calNextLabel: c.view === 'woche' ? 'Nächste Woche' : 'Nächster Monat',
+      calPrevLabel: c.view === 'woche' ? 'Vorherige 7 Tage' : 'Vorheriger Monat', calNextLabel: c.view === 'woche' ? 'Nächste 7 Tage' : 'Nächster Monat',
       prevMonth: () => (c.view === 'woche' ? shiftWeek(-1) : this.shiftMonth(-1)),
       nextMonth: () => (c.view === 'woche' ? shiftWeek(1) : this.shiftMonth(1)),
-      weekLabel, notThisWeek: iso(mon) !== iso(thisMon),
+      weekLabel, notThisWeek: blk !== 0,
       goToday: () => { const d = parse(TODAY); this.setState({ cal: { ...this.state.cal, sel: TODAY, y: d.getFullYear(), m: d.getMonth() } }); },
       evWheels: this.timeWheels('ev', () => this.state.sheet || {}, (start, end) => this.setState({ sheet: { ...this.state.sheet, start, end }, err: '' }), !!(sh && sh.locked)),
       isMonth: c.view === 'monat', isWeek: c.view === 'woche', views,
@@ -5517,7 +5519,8 @@ class Component extends DCLogic {
     if (this.state.breath) this.closeBreath(false);
     if (this.scroller) this.scroller.scrollTop = 0;
     this.stopCamera();
-    this.burst({ page, sheet: null, slot: null, err: '', scan: false, food: null, burstBig: false });
+    const cd = Component.clock();
+    this.burst({ page, ...(page === 'kalender' ? { cal: { ...this.state.cal, sel: Component.todayIso(), y: cd.getFullYear(), m: cd.getMonth() } } : {}), sheet: null, slot: null, err: '', scan: false, food: null, burstBig: false });
     if (page === 'kalender') this.icRefresh(false);
   }
 
@@ -7945,7 +7948,7 @@ class Component extends DCLogic {
   abTomorrow(iso) {
     const st = this.state, S = st.subjects || [], nm = (id) => (S.find((x) => x.id === id) || {}).name || 'Fach', out = [], wd = Component.bDate(iso).getDay();
     const free = (st.holidays || []).some((h) => h.from <= iso && iso <= h.to), school = !st.areas || st.areas.schule !== false;
-    if (school && !free) { const l = (st.tt || []).filter((x) => x.weekday === wd).sort((a, b) => a.period - b.period)[0]; if (l) out.push({ time: String(l.start || ''), text: 'Schule, ' + nm(l.subj) }); }
+    if (school && !free) { const l = (st.tt || []).filter((x) => x.weekday === wd); const a = l.map((x) => String(x.start || '')).filter(Boolean).sort()[0], z = l.map((x) => String(x.end || '')).filter(Boolean).sort().pop(); if (l.length) out.push({ time: a || '', text: z ? 'Schule bis ' + z + ' Uhr' : 'Schule' }); }
     this.allEvents().filter((x) => x.date === iso && !x.exam).forEach((x) => out.push({ time: String(x.start || ''), text: String(x.title || 'Termin') }));
     out.sort((a, b) => a.time.localeCompare(b.time));
     const ex = school ? (st.exams || []).filter((x) => x.date === iso).map((x) => ({ time: '', text: nm(x.subj) + ', ' + x.kind })) : [];
@@ -8625,7 +8628,7 @@ ${eyes}<path d="${mood === 'sleep' ? 'M57 98q4 2 8 0' : 'M55 97q6 5 12 0'}" fill
   // ---------- Android: Google-Kalender (zeigt auch der Samsung-Kalender) über ein eigenes Skript im Google-Konto ----------
   // iPhone, iPad und Mac nutzen iCloud, alle anderen Geräte Google. Eine bestehende Verbindung behält ihre Art.
   static isDroid() { return /Android/.test(navigator.userAgent); }
-  static calDefault() { return Component.isIos() || /Mac/.test(navigator.platform || '') ? 'apple' : 'google'; }
+  static calDefault() { return 'google'; }
   static gLink(x) { const m = String(x || '').match(/https:\/\/script\.google\.com\/(?:a\/macros\/[^\s/]+\/|(?:a\/[^\s/]+\/)?macros\/(?:u\/\d+\/)?)s\/[\w-]+\/exec/); return m ? m[0].replace(/\/u\/\d+\//, '/') : ''; }
   static gCode(x) { const m = String(x || '').replace(/https?:\/\/\S+/g, ' ').toUpperCase().match(/\b[2-9A-HJKMNP-TV-Z]{4}(?:[-\s]?[2-9A-HJKMNP-TV-Z]{4}){3}\b/); return m ? m[0].replace(/[^A-Z0-9]/g, '').match(/.{4}/g).join('-') : ''; }
   calG() { const c = this.state && this.state.icCfg; return (c ? (c.kind === 'google' ? 'google' : 'apple') : Component.calDefault()) === 'google'; }
@@ -8683,6 +8686,44 @@ ${eyes}<path d="${mood === 'sleep' ? 'M57 98q4 2 8 0' : 'M55 97q6 5 12 0'}" fill
     document.addEventListener('click', this.dbArm, true);
     this.dbPop = () => { const d = at(), back = d < last; last = d; if (!back || this.dbEnd) { this.dbEnd = false; return; } if (!this.droidStep() && d > 0) { this.dbEnd = true; history.go(-d); } };
     window.addEventListener('popstate', this.dbPop);
+    this.droidEdge(); this.droidWatch();
+  }
+  // Untere Leiste: Nach dem Zurück-Wischen meldet Android den Platz für die eigene Leiste manchmal nicht mehr, obwohl sie die Seite
+  // weiter verdeckt. Deshalb merkt sich Mellow die zuletzt sicher sichtbare Höhe und rückt den unteren Rand selbst nach.
+  static edgePad(h, inset, known, over) {
+    const miss = !inset && known > 0 && h > known && h - known <= 64 ? h - known : 0;
+    return Math.max(miss, over > 0 && over <= 120 ? Math.round(over) + inset : 0);
+  }
+  droidEdge() {
+    const probe = document.createElement('div'); probe.setAttribute('aria-hidden', 'true'); probe.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
+    const stage = document.getElementById('stage'), vv = window.visualViewport, known = {}; let last = 0, T = [], prev = '', since = 0;
+    const app = () => ['standalone', 'fullscreen', 'minimal-ui'].some((m) => matchMedia('(display-mode: ' + m + ')').matches);
+    const run = () => {
+      if (!app() || document.hidden || (vv && (vv.scale > 1.01 || window.innerHeight - vv.height - vv.offsetTop > 80))) return;
+      if (window.scrollY) window.scrollTo(0, 0);
+      const h = window.innerHeight, w = window.innerWidth, inset = Math.round(probe.getBoundingClientRect().height);
+      // nur merken, was eine Weile gleich bleibt (beim Drehen kommen Größe und Rand nacheinander), und keinen geteilten Bildschirm
+      const now = w + '/' + h + '/' + inset, v = h - inset; if (now !== prev) { prev = now; since = Date.now(); } else if (inset > 0 && Date.now() - since > 350 && (!known[w] || v > known[w] - 64)) known[w] = v;
+      const pad = Component.edgePad(h, inset, known[w] || 0, stage.getBoundingClientRect().bottom - (vv ? vv.height + vv.offsetTop : h));
+      if (pad !== last) { last = pad; document.documentElement.style.setProperty('--sab', pad + 'px'); }
+    };
+    this.dbEdge = () => { T.forEach(clearTimeout); T = [0, 120, 400, 900, 1800].map((ms) => setTimeout(run, ms)); };
+    ['resize', 'popstate', 'focusout', 'pageshow', 'orientationchange'].forEach((e) => window.addEventListener(e, this.dbEdge)); document.addEventListener('visibilitychange', this.dbEdge); if (vv) vv.addEventListener('resize', this.dbEdge); this.dbEdge();
+  }
+  // Ist ein Fenster offen, nimmt der CloseWatcher von Chrome die Zurück-Geste an. Dann blättert der Browser nicht im Verlauf und zeigt kein altes Bild der Seite.
+  droidOpen() { const st = this.state; return !st.setup && !st.intro && !!document.querySelector('#app [role=dialog]'); }
+  droidWatch() {
+    if (typeof window.CloseWatcher !== 'function') return;
+    this.dbKey = 0; window.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.dbKey = performance.now(); }, true);
+    const arm = () => {
+      if (this.dbCw || !this.droidOpen()) return;
+      let w; try { w = new window.CloseWatcher(); } catch (e) { return; }
+      this.dbCw = w;
+      w.onclose = () => { if (this.dbCw !== w) return; this.dbCw = null; if (performance.now() - this.dbKey > 150 && this.droidOpen()) this.droidStep(); if (this.dbEdge) this.dbEdge(); setTimeout(this.dbSync, 450); };
+    };
+    this.dbSync = () => { if (this.droidOpen()) arm(); else if (this.dbCw) { const w = this.dbCw; this.dbCw = null; w.destroy(); } };
+    let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(this.dbSync, 60); }).observe(document.getElementById('app'), { childList: true, subtree: true });
+    document.addEventListener('click', () => setTimeout(this.dbSync, 80), true); this.dbSync();
   }
   droidStep() {
     const st = this.state, dl = Array.from(document.querySelectorAll('[role=dialog]')).filter((d) => d.getBoundingClientRect().height > 0), top = dl[dl.length - 1];
